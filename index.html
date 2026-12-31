@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#230b16">
+  <meta name="description" content="رسالة اعتذار صادقة ليكي">
+  <title>إلى بنتي الغاليه</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="hearts-background" aria-hidden="true">
+    <span>♡</span><span>♥</span><span>♡</span><span>♥</span>
+    <span>♡</span><span>♥</span><span>♡</span><span>♥</span>
+  </div>
+
+  <main class="site-container">
+    <!-- 1. كلمة السر -->
+    <section id="passwordPage" class="page active">
+      <div class="glass-card password-card">
+        <div class="heart-symbol" aria-hidden="true">♡</div>
+        <p class="eyebrow">رسالة من القلب</p>
+        <h1>إلى بنتي الغاليه</h1>
+        <p class="intro-text">في كلام جوايا نفسي اوصلهولك... لو حابة تكملي، اكتبي كلمة السر.</p>
+
+        <form id="passwordForm">
+          <label for="passwordInput">كلمة السر</label>
+          <input id="passwordInput" type="password" placeholder="اكتبي كلمة السر هنا" autocomplete="off" required>
+          <p id="passwordError" class="error-message" hidden>كلمة السر مش صحيحة، حاولي تاني.</p>
+          <button type="submit" class="primary-button">افتحي رسالتي</button>
+        </form>
+
+        <div class="password-hint-area">
+          <button id="hintToggle" class="hint-toggle" type="button" aria-expanded="false" aria-controls="passwordHint">
+            نسيت كلمة السر؟
+          </button>
+          <p id="passwordHint" class="password-hint" hidden>الرقم السري المحدش يعرفو غيرنا الأميرة بنتي</p>
+        </div>
+
+        <p class="small-note">رسالة خاصة ليكي وحدك</p>
+      </div>
+    </section>
+
+    <!-- 2. سؤال السماح -->
+    <section id="forgivenessPage" class="page" hidden>
+      <div class="glass-card forgiveness-card">
+        <div class="heart-symbol" aria-hidden="true">♡</div>
+        <p class="eyebrow">قبل ما نكمل</p>
+        <h1>هتسمحيني يا نور عيني؟</h1>
+        <p class="intro-text">عارف إن الاعتذار مش بيمحي الوجع، ومش من حقي أطلب منك تنسي اللي حصل.</p>
+
+        <div id="forgivenessButtons" class="forgiveness-buttons">
+          <button id="forgiveButton" type="button" class="primary-button">أيوه يا نور عيني</button>
+          <button id="noForgiveButton" type="button" class="secondary-button">لا، مش مسمحاك</button>
+        </div>
+
+        <p id="forgivenessNote" class="small-note">خدي وقتك، واقري الكلام براحتك.</p>
+      </div>
+    </section>
+
+    <!-- 3. الفيديو الشخصي -->
+    <section id="videoPage" class="page" hidden>
+      <div class="glass-card video-card">
+        <p class="eyebrow">من قلبي شكرا ليكي</p>
+        <h1>تعرفي الفيديو ده؟</h1>
+        <p class="intro-text">لحظة بحبها لينا... قبل ما يظهر، قولي لنفسك: فاكرة الفيديو ده؟</p>
+
+        <div id="videoGate" class="video-gate">
+          <button id="revealVideoButton" type="button" class="primary-button">شوّفي الفيديو</button>
+        </div>
+
+        <div id="videoRevealBox" class="video-reveal" hidden>
+          <div class="video-container">
+            <video id="personalVideo" class="personal-video" playsinline controls preload="metadata">
+              <source src="My Video.mp4" type="video/mp4">
+              المتصفح لا يدعم تشغيل الفيديو.
+            </video>
+          </div>
+          <p class="video-caption">في حاجات بتفضل غالية مهما حصل.</p>
+        </div>
+
+        <button id="videoContinueButton" type="button" class="primary-button">كمّلي رسالتي</button>
+      </div>
+    </section>
+
+    <!-- 4. الظرف -->
+    <section id="envelopePage" class="page" hidden>
+      <div class="glass-card envelope-card">
+        <div class="envelope-illustration" aria-hidden="true">
+          <div class="envelope-heart">♡</div>
+        </div>
+        <p class="eyebrow">كلام كان لازم أقوله</p>
+        <h1>رسالة من قلبي</h1>
+        <p class="intro-text">مش هطلب منك وعد، ولا هضغط عليكي في أي قرار. بس أتمنى تسمعيني للآخر.</p>
+        <button id="openEnvelope" type="button" class="primary-button">افتحي الرسالة</button>
+      </div>
+    </section>
+
+    <!-- 5. الرسالة (كتابة تدريجية) -->
+    <section id="letterPage" class="page" hidden>
+      <article class="letter-card">
+        <div class="letter-top">
+          <span class="letter-heart" aria-hidden="true">♡</span>
+          <p class="eyebrow">إلى بنتي</p>
+        </div>
+
+        <div class="letter-progress-track">
+          <div id="letterProgress" class="letter-progress"></div>
+        </div>
+
+        <p id="partCounter" class="part-counter">الجزء 1 من 5</p>
+        <h1 id="letterHeading">أنا عارف إني وجعتك</h1>
+        <div id="letterText" class="letter-text"></div>
+
+        <div class="letter-actions">
+          <button id="prevPartButton" type="button" class="secondary-button">الجزء اللي قبله</button>
+          <button id="skipTypingButton" type="button" class="secondary-button">إظهار الجزء كامل</button>
+          <button id="continueButton" type="button" class="primary-button">الجزء اللي بعده</button>
+        </div>
+
+        <p class="small-note">اقري كل جزء براحتك.</p>
+      </article>
+    </section>
+
+    <!-- 6. الذكريات -->
+    <section id="memoriesPage" class="page" hidden>
+      <div class="glass-card memories-card">
+        <div class="heart-symbol" aria-hidden="true">♡</div>
+        <p class="eyebrow">حاجات مش بنساها</p>
+        <h1>ذكريات هتفضل غالية</h1>
+
+        <div class="memory-item" role="button" tabindex="0" aria-expanded="false">
+          <span class="memory-divider" aria-hidden="true">♡</span>
+          <p>أيامنا الحلوة، وخروجاتنا في رمضان، والتفاصيل الصغيرة اللي كانت بتفرّحني وإحنا سوا.</p>
+          <p class="memory-extra" hidden>كل ضحكة وكل تفصيل صغير لسه محفور في ذاكرتي.</p>
+        </div>
+
+        <div class="memory-item" role="button" tabindex="0" aria-expanded="false">
+          <span class="memory-divider" aria-hidden="true">♡</span>
+          <p>حتى أيام الحظر، واللحظات البسيطة اللي وقتها يمكن ما كنتش مقدّر قيمتها زي دلوقتي.</p>
+          <p class="memory-extra" hidden>دلوقتي عرفت قد إيه وجودك كان نعمة مش مجرد وقت بيعدي.</p>
+        </div>
+
+        <p class="intro-text">مش بقول الكلام ده عشان أضغط عليكي، لكن عشان أكون صادق في قيمة الأيام دي عندي.</p>
+        <button id="memoriesContinueButton" type="button" class="primary-button">آخر كلام من قلبي</button>
+      </div>
+    </section>
+
+    <!-- 7. الأغنية والخاتمة -->
+    <section id="songPage" class="page" hidden>
+      <div class="glass-card song-card">
+        <div class="heart-symbol" aria-hidden="true">♡</div>
+        <p class="eyebrow">قبل ما أمشي</p>
+        <h1>آخر رسالة</h1>
+        <p class="intro-text">أتمنى الأيام الجاية تكون أهدى على قلبك، وتلاقي فيها كل الخير والراحة اللي تستحقيهم.</p>
+
+        <div class="song-panel">
+          <p class="song-title">حلفتك بالليالي</p>
+          <p class="song-artist">رامي صبري</p>
+          <audio id="backgroundSong" controls preload="metadata">
+            <source src="Ramy Sabry - حلفتك بالليالي.mp3" type="audio/mpeg">
+            المتصفح لا يدعم تشغيل الصوت.
+          </audio>
+          <p class="small-note">تقدري تشغلي الأغنية أو توقفيها وقت ما تحبي.</p>
+        </div>
+
+        <div class="final-message">
+          <p>أنا آسف على كل مرة كنت سبب في زعلك، وعلى كل مرة خذلت فيها ثقتك.</p>
+          <p>كنت أتمنى نهاية مختلفة، لكني هحترم قرارك ومساحتك، ومش هحمّلك مسؤولية مشاعري.</p>
+          <p>أتمنالك الخير من قلبي، مهما كان طريقك بعيد عن طريقي.</p>
+        </div>
+
+        <div class="reply-box">
+          <label for="replyInput">لو حابة تقولي كلمة واحدة (اختياري)</label>
+          <textarea id="replyInput" rows="3" placeholder="اكتبي اللي في قلبك لو حابة..."></textarea>
+          <div class="reply-actions">
+            <button id="copyReplyButton" type="button" class="secondary-button">نسخ الكلمة</button>
+            <button id="sendReplyButton" type="button" class="primary-button">إرسال </button>
+          </div>
+          <p id="replyStatus" class="small-note" hidden></p>
+        </div>
+
+        <button id="replayButton" type="button" class="secondary-button">ارجعي لأول الرسالة</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
