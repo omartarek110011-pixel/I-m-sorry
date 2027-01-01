@@ -4,52 +4,98 @@ const PASSWORD = "651998";
 const WHATSAPP_NUMBER = "201044169317";
 const TYPE_SPEED_MS = 22;
 
+const SMILE_MOMENTS = [
+  {
+    q: "فاكرة لما كنا بنتكلم في مليون موضوع ونرجع لنفس الموضوع؟",
+    a: "ونفضل نضحك كأننا لسه بنحكيه لأول مرة 😂❤️"
+  },
+  {
+    q: "مين اللي كان بيستنى أي حاجة تافهة تحصل في يومه عشان يحكيها؟",
+    a: "أنا طبعًا… لمجرد إني عايز أتكلم معاكي وخلاص."
+  },
+  {
+    q: "إيه أكتر حاجة كانت بتخليني أضحك حتى وأنا بحاول أبان متضايق؟",
+    a: "ضحكتك يا بنتي، مكنش ينفع أمثّل الزعل قدامها كتير."
+  },
+  {
+    q: "لو الزمن رجع بيا، إيه أول حاجة هختارها في الخلافات؟",
+    a: "إني أختار أحافظ عليكي بدل ما أعاند وأحاول أكسب الخناقة."
+  }
+];
+
+const FLIP_CONFESSIONS = [
+  {
+    front: "آسف على العند...",
+    back: "في أوقات كتير كنت مركز إني أثبت إني صح، ونسيت إني بكده بوجع الإنسانة اللي بحبها."
+  },
+  {
+    front: "آسف على القسوة وقت الغضب...",
+    back: "اللي بيحب بجد مش المفروض يطلّع ضيقه على قلب اللي بيحبه."
+  },
+  {
+    front: "آسف إني فهمت متأخر...",
+    back: "كان نفسي أستوعب قيمة راحتك من غير ما تضطري تزعلي عشان أفهم."
+  }
+];
+
 const LETTER_PARTS = [
   {
-    title: "أنا عارف إني وجعتك",
+    title: "أنا آسف يا حبيبتي",
     paragraphs: [
-      "يابنتي، يا بنتي، مش عارف أبدأ كلامي إزاي، لأن مفيش كلام يقدر يرجّع الوقت لورا أو يمسح الوجع اللي كنت أنا سببه. بس عارف إن من حقك تسمعي مني اعتذار واضح وصريح، من غير تبرير ومن غير ما أحاول أهوّن من اللي حصل.",
-      "أنا جرحتك بطريقتي، بتصرفاتي، بكلامي وقت غضبي، وباندفاعي اللي كتير خلاني أتكلم أو أتصرف من غير ما أفكر في أثر اللي بعمله في قلبك. وأنا مسؤول عن ده، ومش هحاول أعلّق أخطائي على الظروف أو على أي حاجة تانية.",
-      "أكتر حاجة وجعاني إني كنت المفروض أكون سبب في راحتك وأمانك، لكن بقيت سبب في حزنك وتعبك. وبدل ما أحافظ على قلبك، خليتك تشيلي وجع أنا اللي كنت سبب فيه.",
-      "أنا آسف يا بنتي. آسف على كل لحظة حسّيتي فيها إنك مش متقدّرة، وعلى كل مرة نمتي فيها زعلانة بسببي، وعلى كل دمعة أو ضيقة كنت أنا السبب فيها."
+      "أنا مش عارف أبدأ كلامي معاكي منين، ولا عارف إزاي أقولك كل اللي جوايا من غير ما أحس إن الكلام مهما كان كتير مش هيكفي. بس عارف إن في كلام كان لازم أقولهولك من زمان من غير خناق ومن غير دفاع عن نفسي ومن غير ما أحاول أطلع نفسي صح.",
+      "أنا آسف يا حبيبتي. آسف على كل مرة زعلتك فيها وأنا كنت السبب في زعلك، وعلى كل مرة عيطتي بسببي، وعلى كل مرة نمتي وإنتي مضايقة مني، وعلى كل مرة كان نفسك تسمعي مني كلمة تطمنك وأنا بدل ما أعمل كده زودت عليكي وجعك.",
+      "آسف على كل مرة خليتك تحسي إنك لوحدك وإنتي المفروض كنتي تحسي إن عندك حد بيحبك ويطمنك. أنا مش هقولك إني كنت كويس طول الوقت عشان ده مش حقيقي، وليا غلطات كتير خلت الدنيا بينا أصعب.",
+      "يمكن أنا كنت بحبك بجد، بس محبتش بالطريقة اللي كان يستاهلها قلبك في أوقات كتير. ودي أكتر حاجة واجعاني دلوقتي."
     ]
   },
   {
-    title: "أنا كسرت ثقتك فيا",
+    title: "إزاي وصلنا لكده؟",
     paragraphs: [
-      "عارف إن الموضوع مش مجرد زعل وخلاص. أنا كذبت عليكي أكتر من مرة، وخبيت حقايق، وخلّيتك تتفاجئي بحاجات كان المفروض تعرفيها مني. وعارف إن كل مرة حصل فيها ده كانت بتاخد جزء من ثقتك فيا.",
-      "الثقة مش كلمة بنقولها، ولا وعد بنكرره كل شوية. الثقة أمان بيتبني بالمواقف والصدق، ولما بيتكسر مش بيرجع لمجرد إن الشخص يقول إنه ندمان. وأنا فاهم إن اعتذاري لوحده مش كفاية، وإن من حقك تشكي في كلامي بعد اللي حصل.",
-      "مش هطلب منك تصدقي إني اتغيرت لمجرد إني بقول كده دلوقتي، ومش هقولك إنك لازم تديلي فرصة عشان أثبتلك حاجة. اللي كان المفروض أعمله من البداية هو إني أكون صادق، وأفكر قبل ما أتكلم، وأتحمل نتيجة تصرفاتي.",
-      "أنا ندمان إني وصلت علاقتنا للمكان ده. ندمان إني خليتك تحتاري بين اللي كنت بقوله واللي كنت بعمله، وندمان إني ما حافظتش على الثقة اللي إنتي اديتيهالي."
+      "بقالي فترة بفكر فينا كتير أوي، وبفكر إزاي اتنين كان بينهم كل الحب ده وصلوا لمرحلة إنهم يبقوا خايفين على علاقتهم بالشكل ده، وإن المكالمة اللي الواحد كان يستناها بفارغ الصبر بقت ساعات بتبدأ بخناق وتنتهي بزعل وسكوت.",
+      "أنا فاكر إن كان في وقت مجرد وجودك في يومي بيفرق معايا. كان في ضحك وكلام مالوش أي لازمة بس كنا بنحب نكمله، وتفاصيل صغيرة يمكن محدش غيرنا يفهم إحنا ليه كنا بنضحك عليها.",
+      "بفتكر إن ساعات مكنش بيكون عندي كلام أقوله أصلا، بس كنت عايزك موجودة. ولما أبقى مضايق من الدنيا كلها ألاقي نفسي عايز أجيلك وأحكيلك وأضحك معاكي.",
+      "واللي يوجعني إن البنت اللي عندها الذكريات الحلوة دي معايا، هي نفسها البنت اللي أنا زعلتها كتير أوي."
     ]
   },
   {
-    title: "الأيام اللي هتفضل غالية عندي",
+    title: "الفرق بين الخناقة وبينك",
     paragraphs: [
-      "رغم كل اللي حصل، أنا مش قادر أبص على حكايتنا كلها باعتبارها وجع وبس. كان بينا أيام حلوة بجد، ولحظات لسه فاكر تفاصيلها، وأوقات كنت فيها مبسوط إنك موجودة في حياتي.",
-      "فاكر خروجاتنا في رمضان، والوقت اللي كنا بنقضيه سوا، والتفاصيل البسيطة اللي يمكن وقتها كانت عادية، لكن دلوقتي بقيت فاهم قد إيه كانت غالية. وفاكر أيام الحظر، واللحظات اللي عدّت علينا وإحنا بنتكلم ونضحك ونشارك بعض وقتنا.",
-      "الذكريات دي مش بقولها عشان أضغط عليكي أو أفكرك بالحلو عشان تنسي الوحش. أنا بقولها لأنها جزء حقيقي من حياتي، ولأن اللي كان بينا كان مهم بالنسبالي، حتى لو أنا بأفعالي جرحت الحاجة الحلوة دي.",
-      "هفضل ممتن لكل لحظة حلوة عشتها معاكي. ومهما كانت النهاية، مش هقدر أقول إن وجودك في حياتي ما كانش فارق معايا. إنتي كنتي غالية، ولسه ليكي مكانة كبيرة في قلبي."
+      "أنا مش ههرب من مسؤوليتي وأقول إننا الاتنين غلطنا وخلاص. أنا عارف إن في أوقات كنتي محتاجة مني أسمعك للآخر وأنا كنت بدافع عن نفسي، وأوقات كنتي محتاجة أحسسك إن مشاعرك مهمة وأنا كنت مركز في إني أثبت إني صح.",
+      "آسف إني في أوقات كتير خليت الخناقة أهم من إننا نفضل كويسين مع بعض، وآسف إني كنت بستوعب كلامك بعد ما الدنيا تهدى وبعد ما تكوني إنتي اتوجعتي خلاص.",
+      "الحقيقة بتبان لما الاتنين يختلفوا، وأنا في أوقات كتير مكنتش الشخص اللي يعرف يختلف معاكي من غير ما يجرحك. كان المفروض كل مرة أزعل أسأل نفسي: أنا عايز أكسب الخناقة ولا عايز أحافظ عليكي؟ وكان المفروض أختار أحافظ عليكي."
     ]
   },
   {
-    title: "أنا ندمان، بس عارف إن الندم لوحده مش كفاية",
+    title: "كلام كتير اتراكم",
     paragraphs: [
-      "نفسي أقدر أصلّح كل حاجة بوّظتها، وأرجع لكل موقف زعلتك فيه وأتصرف بشكل مختلف. نفسي لو كان بإيدي أشيل من قلبك كل إحساس وحش اتسببّت فيه. بس أنا عارف إن ده مش ممكن، وإن الاعتذار مش آلة بترجع الزمن.",
-      "أنا مش عايز أقول كلام كبير عن التغيير من غير ما يكون وراه فعل. لو هتعلّمني التجربة دي حاجة، فهي إن الحب لوحده مش كفاية من غير صدق واحترام وتحكّم في الغضب وتحمل للمسؤولية.",
-      "أنا محتاج أتعلم إزاي أفكر قبل ما أتكلم، وإزاي ما أخليش اندفاعي يجرح حد غالي عليا، وإزاي أكون صريح حتى لما الحقيقة تكون صعبة. وده شيء لازم أعمله لأن ده الصح، مش مجرد وسيلة عشان أرجعك.",
-      "أنا مش بكتبلك عشان تحسي بالذنب أو عشان تبقي مسؤولة عن تغييري. ده مسؤوليتي أنا. إنتي مش مطالبة تصلّحي اللي أنا بوّظته، ولا تثبتيلي إنك بتحبيني عن طريق إنك تسامحيني."
+      "أنا عارف إن كلمة آسف اتقالت قبل كده، وإن الثقة لما بتتعب محتاجة أفعال مش كلام. أنا شايف غلطاتي ومش بعتبر زعلك حاجة بسيطة، ولا شايف إنك كنتي بتكبري المواضيع.",
+      "آسف على كل مرة خليتك تسألي نفسك إذا كنتي مهمة عندي ولا لأ، وعلى كل مرة كان المفروض أطمنك فيها وأنا زودت خوفك، وعلى كل مرة حسستك إن لازم تختاري بين إنك تعبري عن زعلك وبين إننا نفضل كويسين.",
+      "زعلان على كل مرة ضحكنا فيها وبعدها زعلنا، وعلى كل حاجة حلوة بينا بقت محاطة بذكريات وحشة كان ممكن متحصلش لو كنت اتصرفت أحسن. وزعلان كمان على النسخة اللي كان ممكن أكونها معاكي لو اتعلمت بدري إزاي أحبك بطريقة أحن."
+    ]
+  },
+  {
+    title: "الحلو اللي كان بينا مكنش كدب",
+    paragraphs: [
+      "وسط كل الزعل ده، أنا عمري ما هقدر أبص على علاقتنا وأقول إنها كانت كلها وجع. الحلو اللي كان بينا مكنش كدب، والضحك اللي ضحكناه كان حقيقي، وحبي ليكي كان حقيقي حتى لو تصرفاتي في أوقات كتير مكنتش بتعرف تثبتلك ده.",
+      "يمكن أكتر حاجة هتوجعني لو بعدنا إن التفاصيل العادية أوي هتبقى فجأة حاجات نفسي ترجع. إن يبقى عندي موقف وأفكر أحكيلهولك وبعدين أفتكر إن يمكن مبقاش ليا مكان في يومك، أو أبقى عايز أطمن عليكي وأعرف أكلتي ولا لأ ونمتي كويس ولا كنتي زعلانة.",
+      "خايف من فكرة إن اسمك اللي كان بيفرحني لما يظهر قدامي يبقى مرتبط بذكرى إننا مكملناش. بس أنا عارف إن الخوف من الفراق مش سبب كفاية عشان أطلب منك تفضلي."
+    ]
+  },
+  {
+    title: "نفسي نكون كويسين بجد",
+    paragraphs: [
+      "أنا مش هطلب منك تنسي ولا نرمي اللي فات ورا ضهرنا كأن مفيش حاجة حصلت. أنا نفسي لو لسه في فرصة نصلح، نصلح بجد مش لمجرد إننا خايفين من البعد ونرجع لنفس الخناقات.",
+      "نفسي لو لسه في مكان ليا في قلبك نقدر نبني حاجة أحسن فيها احترام واهتمام وصبر وتغيير حقيقي، وأثبتلك بأفعالي إني فهمت الحاجات اللي كنت مقصر فيها، وإني مش مجرد شخص بيعتذر بعد ما يوجعك.",
+      "لكن لو إنتي خلاص تعبتي ومبقتيش قادرة تكملي، فأنا مش هحاول أحملك مسؤولية إن قلبي موجوع ولا هقولك إنك بتضيعي حبنا. هزعل أكيد وهفتقدك أكيد، بس ده وجعي أنا مش ذنب لازم تتحمليه إنتي."
     ]
   },
   {
     title: "لو دي آخر رسالة بينا",
     paragraphs: [
-      "لو دي آخر رسالة هتوصلك مني، فكان لازم أقولك إني آسف بجد. آسف على كل مرة زعلتك فيها، وكل كلمة وجعتك، وكل كذبة هزّت ثقتك، وكل موقف خليكي تحسي إنك مش في أمان معايا. وآسف على كل ثانية كنت سبب فيها إن قلبك يتعب.",
-      "أنا لسه بحبك، ولسه جوايا أمنية إن يبقى فيه فرصة أخيرة نقدر فيها نبدأ من جديد بشكل مختلف، لو إنتي في يوم حسيتي إن ده شيء إنتي عايزاه. مش بوعدك إن كلمة واحدة هتصلّح كل حاجة، لكن بتمنى لو جات الفرصة إني أكون أصدق وأنضج وأحسن من الشخص اللي وجعك.",
-      "وفي نفس الوقت، أنا فاهم إن الحب مش معناه إني أفرض وجودي عليكي، وإن الندم مش بيديني حق في فرصة تانية. لو قرارك إننا ننتهي هنا، هحترمه، حتى لو القرار ده صعب عليا. مش هطلب منك تبرريلي، ومش هحمّلك ذنب حزني، ومش هعتبر إنك ظلمتيني لو اخترتي تبعدي.",
-      "شكرًا على الأيام الحلوة، وعلى كل لحظة صادقة شاركتيني فيها حياتك. أتمنى من قلبي إنك تلاقي راحة وأمان وفرحة تستحقيهم، وإن الأيام الجاية تعوّضك عن كل حاجة وجعتك.",
-      "سامحيني لو تقدري وفي الوقت اللي يناسبك، ولو مش قادرة أو مش عايزة، فده حقك. أنا بعتذر من غير ما أطلب منك تمن للاعتذار، وبودّعك من غير ما أحاول أربطك بيا.",
-      "هتفضلي بنتي في كلامي وذكرى غالية في قلبي، حتى لو مبقيناش لبعض. أتمنالك الخير يا بنتي، من قلبي، مهما كانت النهاية."
+      "مهما كانت النهاية اللي هنوصل ليها، أنا مش عايزك تفتكري إنك كنتي قليلة أو إنك مكنتيش كفاية. إنتي كنتي تستاهلي مني حاجات كتير كان لازم أعملها من نفسي من غير ما تطلبيها.",
+      "شكرا على كل مرة ضحكتيني فيها، وعلى كل لحظة حسيت فيها إن الدنيا أخف لمجرد إنك موجودة، وعلى كل ذكرى حلوة حتى لو مش هقدر أرجع أعيشها تاني.",
+      "أنا آسف على كل حاجة وجعتك مني، ويا ريتني كنت فهمت بدري إن الإنسان اللي بيحبك مش المفروض يخليكي تحاربي عشان تحسي بحبه.",
+      "بحبك يا حبيبتي، وهفضل أتمنى من قلبي إنك تبقي بخير وتلاقي كل الراحة والأمان اللي تستحقيهم، حتى لو الخير ده مش هيكون معايا."
     ]
   }
 ];
@@ -59,6 +105,7 @@ function initApologySite() {
     password: document.getElementById("passwordPage"),
     forgiveness: document.getElementById("forgivenessPage"),
     video: document.getElementById("videoPage"),
+    smile: document.getElementById("smilePage"),
     envelope: document.getElementById("envelopePage"),
     letter: document.getElementById("letterPage"),
     memories: document.getElementById("memoriesPage"),
@@ -79,7 +126,16 @@ function initApologySite() {
   const videoRevealBox = document.getElementById("videoRevealBox");
   const personalVideo = document.getElementById("personalVideo");
   const videoContinueButton = document.getElementById("videoContinueButton");
+
+  const smileCounter = document.getElementById("smileCounter");
+  const smileQuestion = document.getElementById("smileQuestion");
+  const smileAnswer = document.getElementById("smileAnswer");
+  const revealSmileBtn = document.getElementById("revealSmileBtn");
+  const nextSmileBtn = document.getElementById("nextSmileBtn");
+  const toEnvelopeBtn = document.getElementById("toEnvelopeBtn");
+
   const openEnvelopeButton = document.getElementById("openEnvelope");
+  const letterCard = document.querySelector(".letter-card");
   const letterHeading = document.getElementById("letterHeading");
   const letterText = document.getElementById("letterText");
   const partCounter = document.getElementById("partCounter");
@@ -87,6 +143,14 @@ function initApologySite() {
   const prevPartButton = document.getElementById("prevPartButton");
   const skipTypingButton = document.getElementById("skipTypingButton");
   const continueButton = document.getElementById("continueButton");
+
+  const flipCard = document.getElementById("flipCard");
+  const flipBadge = document.getElementById("flipBadge");
+  const flipFrontText = document.getElementById("flipFrontText");
+  const flipBackText = document.getElementById("flipBackText");
+  const prevFlipBtn = document.getElementById("prevFlipBtn");
+  const nextFlipBtn = document.getElementById("nextFlipBtn");
+
   const memoriesContinueButton = document.getElementById("memoriesContinueButton");
   const backgroundSong = document.getElementById("backgroundSong");
   const replyInput = document.getElementById("replyInput");
@@ -94,12 +158,32 @@ function initApologySite() {
   const sendReplyButton = document.getElementById("sendReplyButton");
   const replyStatus = document.getElementById("replyStatus");
   const replayButton = document.getElementById("replayButton");
+  const celebrationLayer = document.getElementById("celebrationLayer");
 
   let typingTimer = null;
   let isTypingActive = false;
   let noButtonHasMoved = false;
   let noAttempts = 0;
   let currentPart = 0;
+  let smileIndex = 0;
+  let flipIndex = 0;
+
+  function celebrate(count = 7) {
+    if (!celebrationLayer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const symbols = ["♡", "♥", "✨", "💕"];
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const el = document.createElement("span");
+        el.className = "burst-heart";
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = `${8 + Math.random() * 84}%`;
+        el.style.fontSize = `${16 + Math.random() * 16}px`;
+        el.style.color = i % 2 === 0 ? "#f29ab6" : "#d9a577";
+        celebrationLayer.appendChild(el);
+        setTimeout(() => el.remove(), 3300);
+      }, i * 160);
+    }
+  }
 
   function stopTyping() {
     if (typingTimer) {
@@ -151,6 +235,26 @@ function initApologySite() {
     }
     noForgiveButton.style.left = `${Math.max(margin, Math.min(newX, window.innerWidth - width - margin))}px`;
     noForgiveButton.style.top = `${Math.max(margin, Math.min(newY, window.innerHeight - height - margin))}px`;
+  }
+
+  function renderSmileMoment() {
+    const item = SMILE_MOMENTS[smileIndex];
+    if (!item || !smileQuestion || !smileAnswer || !smileCounter) return;
+    smileCounter.textContent = `${smileIndex + 1} / ${SMILE_MOMENTS.length}`;
+    smileQuestion.textContent = item.q;
+    smileAnswer.textContent = item.a;
+    smileAnswer.hidden = true;
+    if (revealSmileBtn) revealSmileBtn.hidden = false;
+    if (nextSmileBtn) nextSmileBtn.hidden = true;
+  }
+
+  function renderFlipCard() {
+    const item = FLIP_CONFESSIONS[flipIndex];
+    if (!item || !flipBadge || !flipFrontText || !flipBackText) return;
+    flipCard?.classList.remove("flipped");
+    flipBadge.textContent = `${flipIndex + 1} / ${FLIP_CONFESSIONS.length}`;
+    flipFrontText.textContent = item.front;
+    flipBackText.textContent = item.back;
   }
 
   function renderLetterPart(instant = false) {
@@ -211,6 +315,7 @@ function initApologySite() {
       if (passwordHint) passwordHint.hidden = true;
       hintToggle?.setAttribute("aria-expanded", "false");
       startBackgroundSongSoftly();
+      celebrate(6);
       showPage("forgiveness");
       return;
     }
@@ -230,6 +335,7 @@ function initApologySite() {
     if (videoRevealBox) videoRevealBox.hidden = true;
     if (videoGate) videoGate.hidden = false;
     personalVideo?.pause?.();
+    celebrate(6);
     showPage("video");
   });
 
@@ -248,11 +354,38 @@ function initApologySite() {
   videoContinueButton?.addEventListener("click", () => {
     personalVideo?.pause?.();
     if (backgroundSong && !backgroundSong.paused) backgroundSong.volume = 0.45;
-    showPage("envelope");
+    smileIndex = 0;
+    renderSmileMoment();
+    showPage("smile");
   });
 
+  revealSmileBtn?.addEventListener("click", () => {
+    if (smileAnswer) smileAnswer.hidden = false;
+    if (revealSmileBtn) revealSmileBtn.hidden = true;
+    if (nextSmileBtn) nextSmileBtn.hidden = false;
+    celebrate(4);
+  });
+
+  nextSmileBtn?.addEventListener("click", () => {
+    smileIndex = (smileIndex + 1) % SMILE_MOMENTS.length;
+    renderSmileMoment();
+  });
+
+  toEnvelopeBtn?.addEventListener("click", () => showPage("envelope"));
   openEnvelopeButton?.addEventListener("click", () => { currentPart = 0; showPage("letter"); renderLetterPart(false); });
-  prevPartButton?.addEventListener("click", () => { if (currentPart > 0) { currentPart -= 1; renderLetterPart(false); letterHeading?.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+
+  letterCard?.addEventListener("click", (e) => {
+    if (e.target.closest("button")) return;
+    if (isTypingActive) renderLetterPart(true);
+  });
+
+  prevPartButton?.addEventListener("click", () => {
+    if (currentPart > 0) {
+      currentPart -= 1;
+      renderLetterPart(false);
+      letterHeading?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
   skipTypingButton?.addEventListener("click", () => renderLetterPart(true));
 
   continueButton?.addEventListener("click", () => {
@@ -262,6 +395,7 @@ function initApologySite() {
       letterHeading?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
+    renderFlipCard();
     showPage("memories");
   });
 
@@ -278,7 +412,23 @@ function initApologySite() {
     item.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
   });
 
-  memoriesContinueButton?.addEventListener("click", () => showPage("song"));
+  flipCard?.addEventListener("click", () => flipCard.classList.toggle("flipped"));
+  flipCard?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipCard.classList.toggle("flipped"); }
+  });
+  prevFlipBtn?.addEventListener("click", () => {
+    flipIndex = (flipIndex - 1 + FLIP_CONFESSIONS.length) % FLIP_CONFESSIONS.length;
+    renderFlipCard();
+  });
+  nextFlipBtn?.addEventListener("click", () => {
+    flipIndex = (flipIndex + 1) % FLIP_CONFESSIONS.length;
+    renderFlipCard();
+  });
+
+  memoriesContinueButton?.addEventListener("click", () => {
+    celebrate(10);
+    showPage("song");
+  });
 
   copyReplyButton?.addEventListener("click", async () => {
     const text = (replyInput?.value || "").trim();
@@ -305,6 +455,8 @@ function initApologySite() {
     renderLetterPart(false);
   });
 
+  renderSmileMoment();
+  renderFlipCard();
   showPage("password");
 }
 
